@@ -108,7 +108,9 @@ enum
 enum
 {
     MR_KBSR = 0xFE00,       //keyboard status, indicates whether a key has been pressed
-    MR_KBDR = 0xFE02    //kayboard data, identfies which key was pressed
+    MR_KBDR = 0xFE02,    //kayboard data, identfies which key was pressed
+    MR_DSR = 0xFE04,    //display status register
+    MR_DDR = 0xFE06     //display data register
 };
 
 
@@ -433,7 +435,12 @@ int read_image(const char* image_path)
 
 void mem_write(uint16_t address, uint16_t val)
 {
-    memory[address] = val;
+    if (address == MR_DDR)
+    {
+        putc((char)val, stdout);
+        fflush(stdout);
+    }
+    else memory[address] = val;
 }
 
 uint16_t mem_read(uint16_t address)
@@ -447,6 +454,8 @@ uint16_t mem_read(uint16_t address)
         }
         else memory[MR_KBSR] = 0;
     }
+
+    if (address == MR_DSR) memory[MR_DSR] = (1 << 15);
 
     return memory[address];
 }
