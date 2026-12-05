@@ -1,3 +1,14 @@
+//Two pass assembler for .asm code for the LC3 instruction set
+//
+//@sara van hoeve
+// nov/dec 2026
+//
+//Reads the asm file twice, hence the name 2 pass. The first pass
+//identifies labels and determines memory locations for all data. PC holds
+//the current address of the data being processed and gets incremented
+//for each instruction (line of code in asm file)
+
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>

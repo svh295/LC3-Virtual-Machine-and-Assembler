@@ -12,6 +12,10 @@ Examples and debugging still in progress.
 The assembler converts LC3 assembly source files (.asm) into binary object files (.obj).
 It uses a two pass assembly process to convert LC3 instructions into 16-bit machine code.
 
+Reads the asm file twice, hence the name 2 pass. The first pass identifies labels and determines memory locations for all data. The PC (program counter) holds the current address of the data being processed and gets incremented for each instruction (line of code in asm file), determining where to end the program for the second pass.
+
+Since the LC3 architecture is based on 8 general purpose registers, each holding 16 bits, the assembler is also based on this, using 3 bit registers. R7 should be used exclusively as the storage for return adresses for subroutine calls.
+
 The assembler use is: ./assembler <.asm file> <.obj file>
 
 # Virtual Machine
